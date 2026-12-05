@@ -1,0 +1,29 @@
+{
+  "name": "game-ui-discipline",
+  "owner": {
+    "name": "Bekir Efe Öztürk",
+    "url": "https://github.com/dethrandir"
+  },
+  "metadata": {
+    "description": "Diegetic, scannable, visually crafted, anti-slop game UI design and copy discipline.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "game-ui-discipline",
+      "source": "./",
+      "version": "1.0.0",
+      "description": "Diegetic, scannable, visually crafted, anti-slop game UI design and copy discipline.",
+      "author": {
+        "name": "Bekir Efe Öztürk",
+        "url": "https://github.com/dethrandir"
+      },
+      "homepage": "https://github.com/dethrandir/game-ui-discipline",
+      "repository": "https://github.com/dethrandir/game-ui-discipline",
+      "license": "MIT",
+      "keywords": ["agent-skills", "game-ui", "ui-design", "godot", "unity"],
+      "category": "design",
+      "skills": ["./skills/game-ui-discipline"]
+    }
+  ]
+}

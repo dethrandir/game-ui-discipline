@@ -52,35 +52,72 @@ If the repo has a `DESIGN.md` (or theme spec), the skill follows its palette, ty
 
 ## Install
 
-The skill is a single `SKILL.md` file. Copy the folder into your harness's skills directory.
+### One command, any agent (recommended)
 
-### Claude Code
+```bash
+npx skills add dethrandir/game-ui-discipline
+```
+
+The [skills CLI](https://github.com/vercel-labs/skills) (Node.js 22.20+) detects the coding agents on your machine and asks which ones to install into: Claude Code, OpenCode, Codex, Cursor, omp, Gemini CLI, and [75+ more](https://github.com/vercel-labs/skills/blob/main/docs/agents.md).
+
+```bash
+# Install to every detected agent, no prompts
+npx skills add dethrandir/game-ui-discipline --all
+
+# Install for all projects instead of just the current one
+npx skills add dethrandir/game-ui-discipline -g
+
+# Pick specific agents
+npx skills add dethrandir/game-ui-discipline -a claude-code opencode codex
+```
+
+Skills are stored in `.agents/skills/game-ui-discipline/` (globally: `~/.agents/skills/`) and linked into each agent's own directory, so every tool picks them up automatically. Update or remove them later with:
+
+```bash
+npx skills update game-ui-discipline
+npx skills remove game-ui-discipline
+```
+
+### Claude Code plugin
+
+Claude Code users can also install through the plugin marketplace:
+
+```text
+/plugin marketplace add dethrandir/game-ui-discipline
+/plugin install game-ui-discipline@game-ui-discipline
+```
+
+### Manual install
+
+Copy the `skills/game-ui-discipline` folder into your harness's skills directory.
+
+**Claude Code**
 
 ```bash
 # Personal (all projects)
 mkdir -p ~/.claude/skills/game-ui-discipline
-curl -fsSL https://raw.githubusercontent.com/dethrandir/game-ui-discipline/main/SKILL.md \
+curl -fsSL https://raw.githubusercontent.com/dethrandir/game-ui-discipline/main/skills/game-ui-discipline/SKILL.md \
   -o ~/.claude/skills/game-ui-discipline/SKILL.md
 
 # Or project-scoped
 mkdir -p .claude/skills/game-ui-discipline
-cp SKILL.md .claude/skills/game-ui-discipline/SKILL.md
+cp skills/game-ui-discipline/SKILL.md .claude/skills/game-ui-discipline/SKILL.md
 ```
 
-### OpenCode
+**OpenCode**
 
 ```bash
 mkdir -p ~/.config/opencode/skill/game-ui-discipline
-cp SKILL.md ~/.config/opencode/skill/game-ui-discipline/SKILL.md
+cp skills/game-ui-discipline/SKILL.md ~/.config/opencode/skill/game-ui-discipline/SKILL.md
 ```
 
 Use `.opencode/skill/game-ui-discipline/SKILL.md` for a project-scoped install instead.
 
-### Claude.ai / Claude Desktop
+**Claude.ai / Claude Desktop**
 
-Zip the `game-ui-discipline` folder (with `SKILL.md` at its root) and upload it under **Settings → Capabilities → Skills**.
+Zip the `skills/game-ui-discipline` folder (with `SKILL.md` at its root) and upload it under **Settings → Capabilities → Skills**.
 
-### Any other Agent Skills harness
+**Any other Agent Skills harness**
 
 Place the folder wherever that harness discovers skills. Only `SKILL.md` is required.
 
@@ -101,11 +138,18 @@ Two modes:
 
 ```
 .
-├── SKILL.md      # the skill itself (frontmatter + rules)
-├── README.md     # this file
-├── LICENSE       # MIT
+├── .claude-plugin/
+│   ├── marketplace.json      # Claude Code plugin marketplace
+│   └── plugin.json           # plugin manifest
+├── skills/
+│   └── game-ui-discipline/
+│       └── SKILL.md          # the skill itself (frontmatter + rules)
+├── README.md
+├── LICENSE                   # MIT
 └── .gitignore
 ```
+
+The `skills/<name>/SKILL.md` layout is what `npx skills` scans, so adding another skill later only means adding another folder under `skills/`.
 
 ## License
 
