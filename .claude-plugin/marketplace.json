@@ -21,9 +21,14 @@
       "homepage": "https://github.com/dethrandir/game-ui-discipline",
       "repository": "https://github.com/dethrandir/game-ui-discipline",
       "license": "MIT",
-      "keywords": ["agent-skills", "game-ui", "ui-design", "godot", "unity"],
-      "category": "design",
-      "skills": ["./skills/game-ui-discipline"]
+      "keywords": [
+        "agent-skills",
+        "game-ui",
+        "ui-design",
+        "godot",
+        "unity"
+      ],
+      "category": "design"
     }
   ]
 }
