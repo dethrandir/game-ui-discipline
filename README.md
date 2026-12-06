@@ -11,6 +11,33 @@ Declaring war lowers relations by 50     [relation-icon] -50  [exhaustion-icon] 
 and adds 2.0 war exhaustion.
 ```
 
+## Before and after: Magnate
+
+Real Godot captures from Magnate, a historical strategy game, before and after a UI refactor guided by this skill.
+
+[![Magnate's main view before and after: a compact HUD and rail leave more room for the map.](assets/magnate/01-main-map-hud-comparisons.webp)](assets/magnate/01-main-map-hud-comparisons.webp)
+
+**Main view and HUD.** Recurring labels give way to icons and aligned values, the play control shows the pause state, and the idle research banner no longer covers the map. [Close-up of the HUD](assets/magnate/01-hud-strip-details.webp).
+
+<details>
+<summary>Country ledger and diplomacy comparisons</summary>
+
+### Country ledger
+
+[![Magnate's country ledger before and after: a dense list becomes a paper ledger with treasury as the focal value.](assets/magnate/02-country-ledger-details.webp)](assets/magnate/02-country-ledger-comparisons.webp)
+
+Treasury becomes the focal value; related figures are grouped and currency uses a consistent format. Click the image for the full view.
+
+### Country diplomacy
+
+[![Magnate's diplomacy panel before and after: the relationship and available actions lead the new document.](assets/magnate/03-diplomacy-details.webp)](assets/magnate/03-diplomacy-comparisons.webp)
+
+The relationship comes first, actions use natural language, and the map-mode control no longer covers the panel. The new view focuses on the two countries rather than listing the target's third-party treaties and subjects. Click the image for the full view.
+
+</details>
+
+*Capture notes: 1920×1080 Godot 4.7.2 window captures, with the same country, date, camera, map mode, and language. The map colors and labels also changed on the refactor branch; those differences aren't part of the HUD or panel examples.*
+
 ## What it enforces
 
 **Part 1 — Copy, diegetic & information discipline (rules 1–11)**
@@ -141,6 +168,7 @@ Two modes:
 ├── .claude-plugin/
 │   ├── marketplace.json      # Claude Code plugin marketplace
 │   └── plugin.json           # plugin manifest
+├── assets/magnate/            # README comparison images
 ├── skills/
 │   └── game-ui-discipline/
 │       └── SKILL.md          # the skill itself (frontmatter + rules)
